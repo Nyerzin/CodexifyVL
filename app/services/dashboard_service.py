@@ -97,7 +97,6 @@ class DashboardService:
         # Histórico (Paginação)
         history_query = select(
             AnalysisResult.id,
-            func.cast(project.name, AnalysisResult.status).label("project_name"), # dummy for schema compatibility
             MergeRequest.author_name,
             AnalysisResult.score,
             AnalysisResult.status,
@@ -147,7 +146,6 @@ class DashboardService:
         history_query = select(
             AnalysisResult.id,
             Project.name.label("project_name"),
-            func.cast(author_name, AnalysisResult.status).label("author_name"),
             AnalysisResult.score,
             AnalysisResult.status,
             AnalysisResult.created_at
